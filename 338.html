@@ -1,264 +1,359 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaan Turgut - Hızlı Ödeme</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            margin: 0;
-            padding: 20px 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #f4f6f8;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        .card {
-            background: #ffffff;
-            padding: 26px 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            max-width: 370px;
-            width: 92%;
-            text-align: center;
-        }
-        /* Dil Seçici Sekmeleri */
-        .lang-selector {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 14px;
-            direction: ltr;
-        }
-        .lang-btn {
-            background: #e9ecef;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #495057;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .lang-btn.active {
-            background: #5b2c6f;
-            color: white;
-        }
-        .bank-badge {
-            font-size: 13px;
-            font-weight: 700;
-            color: #5b2c6f;
-            background: #f3e8f8;
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 20px;
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
-        }
-        h2 {
-            margin: 0 0 4px;
-            color: #1a1a1a;
-            font-size: 20px;
-            line-height: 1.3;
-        }
-        .subtitle {
-            color: #666;
-            font-size: 13px;
-            margin-bottom: 18px;
-        }
-        .section-label {
-            font-size: 11px;
-            color: #666;
-            font-weight: 700;
-            text-transform: uppercase;
-            text-align: start;
-            margin-bottom: 5px;
-            letter-spacing: 0.5px;
-        }
-        .box {
-            background: #f8f9fa;
-            border: 2px dashed #5b2c6f;
-            padding: 11px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            font-family: monospace;
-            font-size: 13px;
-            font-weight: 700;
-            color: #1a1a1a;
-            word-break: break-all;
-            text-align: center;
-            direction: ltr;
-        }
-        .solid-box {
-            border-style: solid;
-            border-color: #e1e4e8;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 14px;
-        }
-        .btn {
-            background: #5b2c6f;
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 13px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(91,44,111,0.2);
-            margin-bottom: 14px;
-        }
-        .btn:active {
-            transform: scale(0.98);
-            background: #431e52;
-        }
-        .btn-secondary {
-            background: #2b2d42;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            margin-bottom: 0;
-        }
-        .btn-secondary:active {
-            background: #1a1b2f;
-        }
-        .toast {
-            font-size: 13px;
-            color: #5b2c6f;
-            font-weight: 700;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            height: 18px;
-            margin-top: 6px;
-            margin-bottom: 10px;
-        }
-        .footer {
-            margin-top: 2px;
-            font-size: 11px;
-            color: #888;
-            line-height: 1.4;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doğukan Yaman — QNB IBAN</title>
+  <style>
+    :root {
+      --qnb-purple: #5c2d91;
+      --qnb-purple-dark: #3f1d66;
+      --qnb-magenta: #a61c7e;
+      --qnb-bg: #f4f1f8;
+      --qnb-card: #ffffff;
+      --qnb-text: #1c1924;
+      --qnb-muted: #655e75;
+      --qnb-border: #e4ddef;
+      --qnb-ok: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      background: linear-gradient(160deg, var(--qnb-purple-dark) 0%, var(--qnb-purple) 45%, var(--qnb-bg) 45.2%, var(--qnb-bg) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--qnb-text);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--qnb-card);
+      border-radius: 22px;
+      border: 1px solid var(--qnb-border);
+      box-shadow: 0 20px 50px rgba(34, 15, 58, 0.16);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--qnb-purple-dark), var(--qnb-purple) 65%, var(--qnb-magenta));
+      color: #fff;
+      padding: 22px 24px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f5b700;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--qnb-purple-dark);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .body {
+      padding: 22px 24px 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      background: #faf8fd;
+      border: 1px solid var(--qnb-border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--qnb-muted);
+      margin-bottom: 5px;
+    }
+
+    .value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--qnb-text);
+      word-break: break-word;
+    }
+
+    .iban-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--qnb-purple);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--qnb-purple-dark);
+    }
+
+    .btn-secondary {
+      background: #f1ebf9;
+      color: var(--qnb-purple-dark);
+    }
+
+    .btn-secondary:hover {
+      background: #e6dcf6;
+    }
+
+    .toast {
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--qnb-ok);
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--qnb-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
-
-    <div class="card" id="mainCard">
-        <!-- DİL SEÇİCİ -->
-        <div class="lang-selector">
-            <button class="lang-btn active" onclick="setLanguage('tr', this)">Türkçe</button>
-            <button class="lang-btn" onclick="setLanguage('en', this)">English</button>
-            <button class="lang-btn" onclick="setLanguage('ar', this)">العربية</button>
+  <main class="card">
+    <header class="header">
+      <div class="top-row">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>QNB</span>
         </div>
-
-        <div class="bank-badge">ENPARA</div>
-        <h2>KAAN TURGUT</h2>
-        <div class="subtitle" id="txtSubtitle">FAST Ödeme Paneli</div>
-
-        <!-- IBAN KISMI -->
-        <div class="section-label" id="txtIbanLabel">IBAN Numarası</div>
-        <div class="box">TR12 0015 7000 0000 0139 9940 85</div>
-        <button class="btn" id="btnIban" onclick="copyText('TR120015700000000139994085', translations[currentLang].toastIban)">IBAN'ı Kopyala</button>
-
-        <!-- İSİM KISMI -->
-        <div class="section-label" id="txtNameLabel">Alıcı Adı Soyadı</div>
-        <div class="box solid-box">KAAN TURGUT</div>
-        <button class="btn btn-secondary" id="btnName" onclick="copyText('KAAN TURGUT', translations[currentLang].toastName)">İsmi Kopyala</button>
-
-        <!-- BİLDİRİM ALANI -->
-        <div class="toast" id="toastMessage">✓ Kopyalandı!</div>
-
-        <div class="footer" id="txtFooter">
-            Önce IBAN'ı, ardından ismi kopyalayarak banka uygulamanıza yapıştırabilirsiniz.
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr" type="button">TR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="ar" type="button">AR</button>
         </div>
-    </div>
+      </div>
+      <p class="subtitle" id="subtitle">Havale / EFT Bilgileri</p>
+    </header>
 
-    <script>
-        let currentLang = 'tr';
+    <section class="body">
+      <div class="field">
+        <div class="label" id="lbl-bank">Banka</div>
+        <div class="value" id="val-bank">QNB</div>
+      </div>
 
-        const translations = {
-            tr: {
-                subtitle: "FAST Ödeme Paneli",
-                ibanLabel: "IBAN Numarası",
-                nameLabel: "Alıcı Adı Soyadı",
-                btnIban: "IBAN'ı Kopyala",
-                btnName: "İsmi Kopyala",
-                footer: "Önce IBAN'ı, ardından ismi kopyalayarak banka uygulamanıza yapıştırabilirsiniz.",
-                toastIban: "IBAN panoya kopyalandı!",
-                toastName: "Alıcı adı panoya kopyalandı!"
-            },
-            en: {
-                subtitle: "FAST Payment Panel",
-                ibanLabel: "IBAN Number",
-                nameLabel: "Account Holder Name",
-                btnIban: "Copy IBAN",
-                btnName: "Copy Name",
-                footer: "Copy the IBAN first, then the name, and paste them into your banking app.",
-                toastIban: "IBAN copied to clipboard!",
-                toastName: "Account name copied to clipboard!"
-            },
-            ar: {
-                subtitle: "لوحة الدفع السريع",
-                ibanLabel: "رقم الآيبان (IBAN)",
-                nameLabel: "اسم المستفيد",
-                btnIban: "نسخ الآيبان",
-                btnName: "نسخ الاسم",
-                footer: "قم بنسخ الآيبان أولاً ثم الاسم، والصقهما في تطبيقك المصرفي.",
-                toastIban: "تم نسخ الآيبان!",
-                toastName: "تم نسخ اسم المستفيد!"
-            }
-        };
+      <div class="field">
+        <div class="label" id="lbl-holder">Alıcı Adı Soyadı</div>
+        <div class="value">Doğukan Yaman</div>
+      </div>
 
-        function setLanguage(lang, el) {
-            currentLang = lang;
-            
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            el.classList.add('active');
+      <div class="field">
+        <div class="label" id="lbl-iban">IBAN</div>
+        <div class="value iban-value">TR47 0011 1000 0000 0156 0617 98</div>
+      </div>
 
-            document.getElementById('txtSubtitle').innerText = translations[lang].subtitle;
-            document.getElementById('txtIbanLabel').innerText = translations[lang].ibanLabel;
-            document.getElementById('txtNameLabel').innerText = translations[lang].nameLabel;
-            document.getElementById('btnIban').innerText = translations[lang].btnIban;
-            document.getElementById('btnName').innerText = translations[lang].btnName;
-            document.getElementById('txtFooter').innerText = translations[lang].footer;
-            
-            document.getElementById('mainCard').style.direction = (lang === 'ar') ? 'rtl' : 'ltr';
-        }
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-copy-iban" type="button">IBAN Kopyala</button>
+        <button class="btn btn-secondary" id="btn-copy-all" type="button">Tüm Bilgileri Kopyala</button>
+      </div>
 
-        function copyText(text, message) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(() => showToast(message));
-            } else {
-                const textArea = document.createElement("textarea");
-                textArea.value = text;
-                textArea.style.position = "fixed";
-                textArea.style.left = "-999999px";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                try {
-                    document.execCommand('copy');
-                    showToast(message);
-                } catch (err) {
-                    console.error('Kopyalama başarısız', err);
-                }
-                document.body.removeChild(textArea);
-            }
-        }
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <p class="note" id="note">Gönderim yapmadan önce alıcı adı ve IBAN numarasını kontrol edin.</p>
+    </section>
+  </main>
 
-        function showToast(msg) {
-            const toast = document.getElementById("toastMessage");
-            toast.innerText = "✓ " + msg;
-            toast.style.opacity = "1";
-            setTimeout(() => {
-                toast.style.opacity = "0";
-            }, 2500);
-        }
-    </script>
+  <script>
+    const RAW_IBAN = "TR470011100000000156061798";
+    const FORMATTED_IBAN = "TR47 0011 1000 0000 0156 0617 98";
+    const HOLDER = "Doğukan Yaman";
 
+    const I18N = {
+      tr: {
+        dir: "ltr",
+        title: "Doğukan Yaman — QNB IBAN",
+        subtitle: "Havale / EFT Bilgileri",
+        bankLbl: "Banka",
+        bankVal: "QNB",
+        holderLbl: "Alıcı Adı Soyadı",
+        ibanLbl: "IBAN",
+        copyIban: "IBAN Kopyala",
+        copyAll: "Tüm Bilgileri Kopyala",
+        copiedIban: "IBAN kopyalandı.",
+        copiedAll: "Tüm bilgiler kopyalandı.",
+        note: "Gönderim yapmadan önce alıcı adı ve IBAN numarasını kontrol edin."
+      },
+      en: {
+        dir: "ltr",
+        title: "Doğukan Yaman — QNB IBAN",
+        subtitle: "Bank Transfer Details",
+        bankLbl: "Bank",
+        bankVal: "QNB",
+        holderLbl: "Account Holder",
+        ibanLbl: "IBAN",
+        copyIban: "Copy IBAN",
+        copyAll: "Copy All Details",
+        copiedIban: "IBAN copied.",
+        copiedAll: "All details copied.",
+        note: "Please verify the recipient name and IBAN before sending."
+      },
+      ar: {
+        dir: "rtl",
+        title: "Doğukan Yaman — QNB IBAN",
+        subtitle: "بيانات التحويل البنكي",
+        bankLbl: "البنك",
+        bankVal: "QNB",
+        holderLbl: "اسم المستفيد",
+        ibanLbl: "رقم الآيبان (IBAN)",
+        copyIban: "نسخ الآيبان",
+        copyAll: "نسخ جميع البيانات",
+        copiedIban: "تم نسخ الآيبان.",
+        copiedAll: "تم نسخ جميع البيانات.",
+        note: "يرجى التحقق من اسم المستفيد ورقم الآيبان قبل التحويل."
+      }
+    };
+
+    let currentLang = "tr";
+
+    const els = {
+      subtitle: document.getElementById("subtitle"),
+      bankLbl: document.getElementById("lbl-bank"),
+      bankVal: document.getElementById("val-bank"),
+      holderLbl: document.getElementById("lbl-holder"),
+      ibanLbl: document.getElementById("lbl-iban"),
+      copyIban: document.getElementById("btn-copy-iban"),
+      copyAll: document.getElementById("btn-copy-all"),
+      toast: document.getElementById("toast"),
+      note: document.getElementById("note")
+    };
+
+    function setLang(lang) {
+      currentLang = I18N[lang] ? lang : "tr";
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+
+      els.subtitle.textContent = t.subtitle;
+      els.bankLbl.textContent = t.bankLbl;
+      els.bankVal.textContent = t.bankVal;
+      els.holderLbl.textContent = t.holderLbl;
+      els.ibanLbl.textContent = t.ibanLbl;
+      els.copyIban.textContent = t.copyIban;
+      els.copyAll.textContent = t.copyAll;
+      els.note.textContent = t.note;
+      els.toast.textContent = "";
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+    }
+
+    async function copyText(text, message) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      els.toast.textContent = message;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    els.copyIban.addEventListener("click", () => {
+      copyText(RAW_IBAN, I18N[currentLang].copiedIban);
+    });
+
+    els.copyAll.addEventListener("click", () => {
+      const t = I18N[currentLang];
+      const payload = `${t.bankVal}\n${HOLDER}\n${FORMATTED_IBAN}`;
+      copyText(payload, t.copiedAll);
+    });
+  </script>
 </body>
 </html>
