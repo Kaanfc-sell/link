@@ -230,8 +230,8 @@
       </div>
 
       <div class="actions">
-        <button class="btn btn-primary" id="btn-copy-iban" type="button">IBAN Kopyala</button>
-        <button class="btn btn-secondary" id="btn-copy-all" type="button">Tüm Bilgileri Kopyala</button>
+        <button class="btn btn-primary" id="btn-copy-iban" type="button">IBAN'ı Kopyala</button>
+        <button class="btn btn-secondary" id="btn-copy-name" type="button">İsmi Kopyala</button>
       </div>
 
       <div class="toast" id="toast" aria-live="polite"></div>
@@ -241,7 +241,6 @@
 
   <script>
     const RAW_IBAN = "TR470011100000000156061798";
-    const FORMATTED_IBAN = "TR47 0011 1000 0000 0156 0617 98";
     const HOLDER = "Doğukan Yaman";
 
     const I18N = {
@@ -253,10 +252,10 @@
         bankVal: "QNB",
         holderLbl: "Alıcı Adı Soyadı",
         ibanLbl: "IBAN",
-        copyIban: "IBAN Kopyala",
-        copyAll: "Tüm Bilgileri Kopyala",
+        copyIban: "IBAN'ı Kopyala",
+        copyName: "İsmi Kopyala",
         copiedIban: "IBAN kopyalandı.",
-        copiedAll: "Tüm bilgiler kopyalandı.",
+        copiedName: "Alıcı ismi kopyalandı.",
         note: "Gönderim yapmadan önce alıcı adı ve IBAN numarasını kontrol edin."
       },
       en: {
@@ -268,9 +267,9 @@
         holderLbl: "Account Holder",
         ibanLbl: "IBAN",
         copyIban: "Copy IBAN",
-        copyAll: "Copy All Details",
+        copyName: "Copy Name",
         copiedIban: "IBAN copied.",
-        copiedAll: "All details copied.",
+        copiedName: "Name copied.",
         note: "Please verify the recipient name and IBAN before sending."
       },
       ar: {
@@ -282,9 +281,9 @@
         holderLbl: "اسم المستفيد",
         ibanLbl: "رقم الآيبان (IBAN)",
         copyIban: "نسخ الآيبان",
-        copyAll: "نسخ جميع البيانات",
+        copyName: "نسخ الاسم",
         copiedIban: "تم نسخ الآيبان.",
-        copiedAll: "تم نسخ جميع البيانات.",
+        copiedName: "تم نسخ الاسم.",
         note: "يرجى التحقق من اسم المستفيد ورقم الآيبان قبل التحويل."
       }
     };
@@ -298,7 +297,7 @@
       holderLbl: document.getElementById("lbl-holder"),
       ibanLbl: document.getElementById("lbl-iban"),
       copyIban: document.getElementById("btn-copy-iban"),
-      copyAll: document.getElementById("btn-copy-all"),
+      copyName: document.getElementById("btn-copy-name"),
       toast: document.getElementById("toast"),
       note: document.getElementById("note")
     };
@@ -316,7 +315,7 @@
       els.holderLbl.textContent = t.holderLbl;
       els.ibanLbl.textContent = t.ibanLbl;
       els.copyIban.textContent = t.copyIban;
-      els.copyAll.textContent = t.copyAll;
+      els.copyName.textContent = t.copyName;
       els.note.textContent = t.note;
       els.toast.textContent = "";
 
@@ -349,10 +348,8 @@
       copyText(RAW_IBAN, I18N[currentLang].copiedIban);
     });
 
-    els.copyAll.addEventListener("click", () => {
-      const t = I18N[currentLang];
-      const payload = `${t.bankVal}\n${HOLDER}\n${FORMATTED_IBAN}`;
-      copyText(payload, t.copiedAll);
+    els.copyName.addEventListener("click", () => {
+      copyText(HOLDER, I18N[currentLang].copiedName);
     });
   </script>
 </body>
