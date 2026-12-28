@@ -1,6 +1,356 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr" dir="ltr">
 <head>
-    <meta http-equiv="refresh" content="0; url=https://wa.me/905425242477?text=Merhaba">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fırat Atar — Enpara Bank A.Ş. IBAN</title>
+  <style>
+    :root {
+      --enpara-pink: #e6007e;
+      --enpara-pink-dark: #b30062;
+      --enpara-purple: #4d1979;
+      --enpara-bg: #f8f3f7;
+      --enpara-card: #ffffff;
+      --enpara-text: #1c1721;
+      --enpara-muted: #6c6278;
+      --enpara-border: #eadce6;
+      --enpara-ok: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      background: linear-gradient(160deg, var(--enpara-purple) 0%, var(--enpara-pink) 45%, var(--enpara-bg) 45.2%, var(--enpara-bg) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--enpara-text);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--enpara-card);
+      border-radius: 22px;
+      border: 1px solid var(--enpara-border);
+      box-shadow: 0 20px 50px rgba(77, 25, 121, 0.16);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--enpara-purple), var(--enpara-pink) 72%, #ff4da6);
+      color: #fff;
+      padding: 22px 24px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--enpara-pink-dark);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .body {
+      padding: 22px 24px 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      background: #fdf9fc;
+      border: 1px solid var(--enpara-border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--enpara-muted);
+      margin-bottom: 5px;
+    }
+
+    .value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--enpara-text);
+      word-break: break-word;
+    }
+
+    .iban-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--enpara-pink);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--enpara-pink-dark);
+    }
+
+    .btn-secondary {
+      background: #fcebf4;
+      color: var(--enpara-purple);
+    }
+
+    .btn-secondary:hover {
+      background: #f6d7e7;
+    }
+
+    .toast {
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--enpara-ok);
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--enpara-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
 </head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="top-row">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>Enpara Bank A.Ş.</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr" type="button">TR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="ar" type="button">AR</button>
+        </div>
+      </div>
+      <p class="subtitle" id="subtitle">Havale / EFT Bilgileri</p>
+    </header>
+
+    <section class="body">
+      <div class="field">
+        <div class="label" id="lbl-bank">Banka</div>
+        <div class="value" id="val-bank">Enpara Bank A.Ş.</div>
+      </div>
+
+      <div class="field">
+        <div class="label" id="lbl-holder">Alıcı Adı Soyadı</div>
+        <div class="value">Fırat Atar</div>
+      </div>
+
+      <div class="field">
+        <div class="label" id="lbl-iban">IBAN</div>
+        <div class="value iban-value">TR78 0015 7000 0000 0205 0663 17</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-copy-iban" type="button">IBAN'ı Kopyala</button>
+        <button class="btn btn-secondary" id="btn-copy-name" type="button">İsmi Kopyala</button>
+      </div>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <p class="note" id="note">Gönderim yapmadan önce alıcı adı ve IBAN numarasını kontrol edin.</p>
+    </section>
+  </main>
+
+  <script>
+    const RAW_IBAN = "TR780015700000000205066317";
+    const HOLDER = "Fırat Atar";
+
+    const I18N = {
+      tr: {
+        dir: "ltr",
+        title: "Fırat Atar — Enpara Bank A.Ş. IBAN",
+        subtitle: "Havale / EFT Bilgileri",
+        bankLbl: "Banka",
+        bankVal: "Enpara Bank A.Ş.",
+        holderLbl: "Alıcı Adı Soyadı",
+        ibanLbl: "IBAN",
+        copyIban: "IBAN'ı Kopyala",
+        copyName: "İsmi Kopyala",
+        copiedIban: "IBAN kopyalandı.",
+        copiedName: "Alıcı ismi kopyalandı.",
+        note: "Gönderim yapmadan önce alıcı adı ve IBAN numarasını kontrol edin."
+      },
+      en: {
+        dir: "ltr",
+        title: "Fırat Atar — Enpara Bank A.Ş. IBAN",
+        subtitle: "Bank Transfer Details",
+        bankLbl: "Bank",
+        bankVal: "Enpara Bank A.Ş.",
+        holderLbl: "Account Holder",
+        ibanLbl: "IBAN",
+        copyIban: "Copy IBAN",
+        copyName: "Copy Name",
+        copiedIban: "IBAN copied.",
+        copiedName: "Name copied.",
+        note: "Please verify the recipient name and IBAN before sending."
+      },
+      ar: {
+        dir: "rtl",
+        title: "Fırat Atar — Enpara Bank A.Ş. IBAN",
+        subtitle: "بيانات التحويل البنكي",
+        bankLbl: "البنك",
+        bankVal: "Enpara Bank A.Ş.",
+        holderLbl: "اسم المستفيد",
+        ibanLbl: "رقم الآيبان (IBAN)",
+        copyIban: "نسخ الآيبان",
+        copyName: "نسخ الاسم",
+        copiedIban: "تم نسخ الآيبان.",
+        copiedName: "تم نسخ الاسم.",
+        note: "يرجى التحقق من اسم المستفيد ورقم الآيبان قبل التحويل."
+      }
+    };
+
+    let currentLang = "tr";
+
+    const els = {
+      subtitle: document.getElementById("subtitle"),
+      bankLbl: document.getElementById("lbl-bank"),
+      bankVal: document.getElementById("val-bank"),
+      holderLbl: document.getElementById("lbl-holder"),
+      ibanLbl: document.getElementById("lbl-iban"),
+      copyIban: document.getElementById("btn-copy-iban"),
+      copyName: document.getElementById("btn-copy-name"),
+      toast: document.getElementById("toast"),
+      note: document.getElementById("note")
+    };
+
+    function setLang(lang) {
+      currentLang = I18N[lang] ? lang : "tr";
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+
+      els.subtitle.textContent = t.subtitle;
+      els.bankLbl.textContent = t.bankLbl;
+      els.bankVal.textContent = t.bankVal;
+      els.holderLbl.textContent = t.holderLbl;
+      els.ibanLbl.textContent = t.ibanLbl;
+      els.copyIban.textContent = t.copyIban;
+      els.copyName.textContent = t.copyName;
+      els.note.textContent = t.note;
+      els.toast.textContent = "";
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+    }
+
+    async function copyText(text, message) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      els.toast.textContent = message;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    els.copyIban.addEventListener("click", () => {
+      copyText(RAW_IBAN, I18N[currentLang].copiedIban);
+    });
+
+    els.copyName.addEventListener("click", () => {
+      copyText(HOLDER, I18N[currentLang].copiedName);
+    });
+  </script>
+</body>
 </html>
